@@ -1,9 +1,10 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "enums.h"
+#include "configuration/enums.h"
 #include "linkedlist/double_linkedlist.h"
-
+#include "configuration/formulas.h"
+#include "configuration/config.h"
 
 
 class Tower;

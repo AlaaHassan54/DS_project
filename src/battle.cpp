@@ -1,13 +1,11 @@
 #include "battle.h"
-#include "config.h"
-#include "input_reader.h"
+
+#include "input_reader/input_reader.h"
+#include "output_writer/output_writer.h"
 //implement all these functionality (by Ahmed)
 
 
-// counters for the entire simulation (i will not use them now because of there are no mention to them in the original project requirements, but there mentioned in the last provided pdf)
-   // int stall_steps = 0; // incase if game reached a limit, the game will be draw
-   // float last_total_damage = 0.0;
-   // int last_killed_count = 0;
+
 
 // ctors
 Battle::Battle(){
@@ -111,7 +109,8 @@ bool Battle::load_input(const char * input_file){
 
 
 void Battle::write_output(const char * output_file , GAME_STATE res){ 
-
+ 
+  OutputWriter::write(output_file, killed, castle, res, total_enemies);
 
 }
 
@@ -283,19 +282,8 @@ void Battle::transpost_destroyed()
 
 GAME_STATE Battle::check_game_end(int t)
 {
-    int destroyed_towers = 0;
-    for (int r = 0; r < 4; r++)
-    {
-        if (castle.get_tower(static_cast<REGION>(r)).is_destroyed(t))
-        {
-            destroyed_towers++;
-        }
-    }
-
-    if (destroyed_towers == 4)
-    {
+   if (castle.is_all_destroyed())
         return LOSS;
-    }
 
     int remaining_active = 0;
     for (int r = 0; r < 4; r++)
@@ -310,6 +298,11 @@ GAME_STATE Battle::check_game_end(int t)
     {
         return WIN;
     }
+
+
+    if (t >= config::MAX_STEPS)
+        return DRAWN;
+
 
     return RUNNING;
 }

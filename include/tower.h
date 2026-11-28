@@ -2,7 +2,9 @@
 #ifndef TOWER_H
 #define TOWER_H
 
-#include "enums.h"
+#include "configuration/enums.h"
+#include "configuration/config.h"
+#include "configuration/formulas.h"
 #include "linkedlist/double_linkedlist.h"
 #include "enemy/enemy.h"
 

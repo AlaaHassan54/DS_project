@@ -243,3 +243,85 @@ double_linkedlist<T>::~double_linkedlist()
     delete_all_nodes();
 }
 
+
+template <typename T>
+l_node<T>* double_linkedlist<T>::get_head() const{
+  return head;
+}
+
+
+template <typename T>
+l_node<T>* double_linkedlist<T>::get_tail() const{
+
+    return tail;
+}
+
+
+
+template <typename T>
+l_node<T>* double_linkedlist<T>::remove(l_node<T>* node){
+
+    if(node == nullptr) return nullptr;
+    l_node<T>* next_node = node->next;
+    
+    //if the node is the head
+    if(node == head) head = node->next;
+    //if the node is the tail
+    else if(node == tail) tail = node->prev;
+    //in between 
+    else{
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+    }
+
+     
+     delete node ;
+    return next_node;
+
+}
+
+
+template <typename T>
+bool double_linkedlist<T>::pop_front(T& out){
+  if(head == nullptr) return false;
+  out = head->d;
+  remove(head);
+  return true;
+}
+
+
+
+template <typename T>
+void double_linkedlist<T>::insert_sorted(const T& item, bool (*goes_before)(const T&, const T&)){
+    l_node<T>* new_node = new l_node<T>;
+    new_node->d = item;
+    new_node->next = nullptr;
+    new_node->prev = nullptr;
+
+    l_node<T>* curr = head;
+    while(curr!=nullptr && !goes_before(item , curr->d))
+    curr = curr->next;
+
+    if(curr == nullptr){
+        //is empty 
+        if(tail == nullptr){
+            tail = head = new_node ;
+        }
+        //add at the end 
+        else{
+           tail->next = new_node ;
+           new_node->prev = tail;
+           tail = new_node;
+        }
+    }
+    else{
+        new_node->next = curr;
+        new_node->prev = curr->prev;
+
+        if(curr->prev!=nullptr)
+        curr->prev->next = new_node;
+        else head = new_node;
+
+        curr->prev = new_node;
+    }
+}

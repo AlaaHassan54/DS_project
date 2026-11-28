@@ -1,12 +1,10 @@
 #include "tower.h"
-#include "config.h"
-#include "formulas.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
 #include <cstdlib>
 
 //implement all these functionality (by Hanaa)
-Tower::Tower() : accumulated_ice(0), frozen_until(0),
-    total_shots(0), ice_shots(0), total_damage_taken(0), num_targets(0), targets(nullptr) {}
+Tower::Tower() : accumulated_ice(0), frozen_until(0),num_targets(0), 
+    total_shots(0), ice_shots(0), total_damage_taken(0), targets(nullptr) {}
 
 Tower::~Tower(){
     delete[] targets;
@@ -57,7 +55,7 @@ int Tower::pick_targets(int t ,double_linkedlist<Enemy*>& active)
 {
     int count = 0;
     for (auto* node = active.get_head(); node != 0; node = node->next) {
-        Enemy* e = node->item;
+        Enemy* e = node->d;
         if (!e->is_alive()) continue;
 
         double p = e->get_priority(t);

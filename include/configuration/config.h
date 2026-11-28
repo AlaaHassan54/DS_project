@@ -16,6 +16,7 @@ constexpr double W_POW = 2.0;
 constexpr double W_READY = 1.5;
 constexpr double W_TYPE = 0.5;
 constexpr double W_FROZEN = 0.5;
+constexpr int MAX_STEPS = 500;
 
 }
 

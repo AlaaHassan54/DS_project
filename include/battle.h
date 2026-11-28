@@ -5,6 +5,7 @@
 #include "castle.h"
 #include "enemy/enemy.h"
 #include "queue/queue.h"
+#include "configuration/config.h"
 #include "linkedlist/double_linkedlist.h"
 
 
