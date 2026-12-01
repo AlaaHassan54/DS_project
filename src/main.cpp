@@ -11,6 +11,5 @@ using namespace std;
    Battle b;
    b.run("data/input/input.txt" ,"data/output/output.txt" );
    
-
      return 0;
  }

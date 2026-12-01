@@ -264,15 +264,13 @@ l_node<T>* double_linkedlist<T>::remove(l_node<T>* node){
     if(node == nullptr) return nullptr;
     l_node<T>* next_node = node->next;
     
-    //if the node is the head
-    if(node == head) head = node->next;
-    //if the node is the tail
-    else if(node == tail) tail = node->prev;
-    //in between 
-    else{
-        node->prev->next = node->next;
-        node->next->prev = node->prev;
-    }
+  
+    if (node->prev != nullptr) node->prev->next = node->next;
+    else  head = node->next;       
+
+
+    if (node->next != nullptr) node->next->prev = node->prev;
+    else  tail = node->prev;
 
      
      delete node ;

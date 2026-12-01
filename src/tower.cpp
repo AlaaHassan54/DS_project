@@ -34,7 +34,7 @@ void Tower::init(REGION _region , double _start_health , double _power , int _nu
 
 void Tower::act(int t , double_linkedlist<Enemy*>& active)
 {
-    if (is_destroyed(t) || is_frozen(t)) return;
+    if (is_destroyed() || is_frozen(t)) return;
 
     int count = pick_targets(t, active);
     for (int i = 0; i < count; i++) 
@@ -137,7 +137,7 @@ bool Tower::is_frozen(int t)
 }
 
 
-bool Tower::is_destroyed(int t)
+bool Tower::is_destroyed( )
 {
     return curr_health <= 0;
 }

@@ -34,7 +34,7 @@ void fire_ice(int t ,Enemy * enemy);
 void take_damage(double damage_amount);
 void take_ice(double ice_amount , int t);
 bool is_frozen(int t);
-bool is_destroyed(int t);
+bool is_destroyed();
 REGION get_region();
 double get_curr_health();
 double get_start_health();
