@@ -5,8 +5,9 @@
 #include "castle.h"
 #include "enemy/enemy.h"
 #include "queue/queue.h"
+#include "configuration/config.h"
 #include "linkedlist/double_linkedlist.h"
-
+#include "gui/GUI.h"
 
 class Battle{
 private:
@@ -18,6 +19,8 @@ int killed_count[4];
 int total_enemies;
 int active_count[4][3];
 int curr_time;
+GUI* pGUI;
+void render_step(GAME_STATE state);
 
 
 public:

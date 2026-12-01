@@ -33,7 +33,13 @@ class double_linkedlist
     void insert_node_after_value(T _d , T value);
     void delete_node_by_value(T value);
     void delete_all_nodes();
+    l_node<T>* get_head() const;
+    l_node<T>* get_tail() const;
+    l_node<T>* remove(l_node<T>* node);
+    bool pop_front(T& out);
+    void insert_sorted(const T& item, bool (*goes_before)(const T&, const T&));
     ~double_linkedlist();
+
 
 };
 

@@ -43,12 +43,12 @@ REGION Castle::resolve_region(REGION r){
 for(int i=0; i<4; i++)
 {
     int candidate=(static_cast<int>(r)+i) %4;
-    if(!towers[candidate].is_destroyed(0))
+    if(!towers[candidate].is_destroyed())
     {
         return static_cast<REGION>(candidate);
     }
 }
-return NONE;
+return REGION_NONE;
 
 }
 
@@ -57,7 +57,7 @@ return NONE;
 bool Castle::is_all_destroyed(){
 for(int i=0; i<4; i++)
 {
-    if(!towers[i].is_destroyed(0))
+    if(!towers[i].is_destroyed())
     {
         return false;
     }

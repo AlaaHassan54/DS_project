@@ -1,4 +1,4 @@
-#include "input_reader.h"
+#include "input_reader/input_reader.h"
 #include <fstream>
 
 #include "enemy/fighter.h"

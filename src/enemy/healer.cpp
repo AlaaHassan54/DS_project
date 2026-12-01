@@ -1,11 +1,12 @@
 
-#include "formulas.h"
-#include "config.h"
+
 #include "enemy/healer.h"
 
 
 //implement all these functionality (by Basmala)
-
+Healer::Healer(int _id , int _arrival_time , double _health , double _power , int _reload_period , REGION _region):
+Enemy(_id, _arrival_time, _health, _power, _reload_period, _region)
+{}
 
 
 ENEMY_TYPE Healer::get_type(){
@@ -16,20 +17,27 @@ return HEALER;
 }
 
 
+color Healer::get_color(){
 
-void Healer::do_action(int t , double_linkedlist<Enemy*>&active , Tower&tower){
+return GREEN;
 
-    auto* current=active_list.get_head();
+}
+
+
+
+void Healer::do_action(int t , double_linkedlist<Enemy*>& active , Tower&tower){
+
+    auto* current=active.get_head();
     while(current !=nullptr)
     {
-        enemy*e=current->item;
+        Enemy*e = current->d;
         if(e != this && e->is_alive())
         {
-            int distance_diff=abs(e->get_distance()-get_distance());
-            if(distance_diff<=heal_range)
+            int distance_diff = abs(e->get_distance()-get_distance());
+            if(distance_diff <= config::HEAL_RANGE)
             {
                 e->heal(
-                    heal_amount(
+                    Formulas::heal_amount(
                         get_power(),
                         distance_diff
                     )

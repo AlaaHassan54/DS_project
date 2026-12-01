@@ -1,5 +1,4 @@
-#include "formulas.h"
-#include "config.h"
+#include "configuration/formulas.h"
 #include <algorithm>
 
 

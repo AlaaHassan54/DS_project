@@ -4,7 +4,7 @@
 #include "castle.h"
 #include "enemy/enemy.h"
 #include "queue/queue.h"
-#include "enums.h"
+#include "configuration/enums.h"
 
 class InputReader
 {

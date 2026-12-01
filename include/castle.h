@@ -2,7 +2,7 @@
 #define CASTLE_H
 
 #include "tower.h"
-#include "enums.h"
+#include "configuration/enums.h"
 
 
 class Castle{

@@ -1,21 +1,17 @@
 #include "battle.h"
-#include "config.h"
-#include "input_reader.h"
+
+#include "input_reader/input_reader.h"
+#include "output_writer/output_writer.h"
 //implement all these functionality (by Ahmed)
 
 
-// counters for the entire simulation (i will not use them now because of there are no mention to them in the original project requirements, but there mentioned in the last provided pdf)
-   // int stall_steps = 0; // incase if game reached a limit, the game will be draw
-   // float last_total_damage = 0.0;
-   // int last_killed_count = 0;
+
 
 // ctors
 Battle::Battle(){
     total_enemies = 0;
     curr_time = 0;
-    //stall_steps = 0;
-    //last_total_damage = 0.0;
-    //last_killed_count = 0;
+    pGUI = new GUI();
 
     for (int i = 0; i < 4; i++)
     {
@@ -29,6 +25,86 @@ Battle::Battle(){
 
 
 }
+
+
+
+
+
+
+void Battle::render_step(GAME_STATE state)
+{
+    if (pGUI == nullptr)
+    {
+        return;
+    }
+
+    // 1. Count currently active enemies across all 4 regions
+    int total_active = 0;
+    for (int r = 0; r < 4; r++)
+    {
+        l_node<Enemy*>* current = active[r].get_head();
+        while (current != nullptr)
+        {
+            if (current->d != nullptr)
+            {
+                total_active++;
+            }
+            current = current->next;
+        }
+    }
+
+    // 2. Pack active Enemy* pointers into a temporary array for DrawBattle
+    Enemy** active_arr = nullptr;
+    if (total_active > 0)
+    {
+        active_arr = new Enemy*[total_active];
+        int idx = 0;
+        for (int r = 0; r < 4; r++)
+        {
+            l_node<Enemy*>* current = active[r].get_head();
+            while (current != nullptr)
+            {
+                if (current->d != nullptr)
+                {
+                    active_arr[idx++] = current->d;
+                }
+                current = current->next;
+            }
+        }
+    }
+
+    // 3. Draw the battle frame and update the status bar message
+    pGUI->DrawBattle(active_arr, total_active);
+      
+
+      //draw all status 
+    int tower_hp[4] = { 0 };
+    int fighters[4] = { 0 };
+    int healers[4]  = { 0 };
+    int freezers[4] = { 0 };
+    int killed_reg[4] = { 0 };
+
+    for (int r = 0; r < 4; r++)
+    {
+        REGION reg = static_cast<REGION>(r);
+        tower_hp[r] = static_cast<int>(castle.get_tower(reg).get_curr_health()); 
+        fighters[r] = active_count[r][0];
+        healers[r]  = active_count[r][1];
+        freezers[r] = active_count[r][2];
+        killed_reg[r] = killed_count[r];
+    }
+
+    pGUI->DrawStatusTable(curr_time, state, tower_hp, fighters, healers, freezers, killed_reg);
+
+    // 4. Clean up temporary array
+    delete[] active_arr;
+}
+
+
+
+
+
+
 
 
 Battle::~Battle(){
@@ -69,6 +145,8 @@ Battle::~Battle(){
             delete enemy;
         }
     }
+
+    delete pGUI; pGUI = nullptr;
 }
 
 
@@ -79,8 +157,12 @@ void Battle::run(const char *input_file, const char *output_file)
         return;
     }
 
+
+
     curr_time = 1;
     GAME_STATE state = RUNNING;
+
+    render_step(state);
 
     while (state == RUNNING)
     {
@@ -92,11 +174,26 @@ void Battle::run(const char *input_file, const char *output_file)
 
         state = check_game_end(curr_time);
 
+        render_step(state);
+
+    if (pGUI != nullptr)
+    {
+        Point exit_click;
+        pGUI->GetPointClicked(exit_click);
+    }
+
+
         if (state == RUNNING)
         {
             curr_time++;
         }
+
+  
+        
     }
+    
+      render_step(state);
+
 
     write_output(output_file, state);
 }
@@ -111,7 +208,8 @@ bool Battle::load_input(const char * input_file){
 
 
 void Battle::write_output(const char * output_file , GAME_STATE res){ 
-
+ 
+  OutputWriter::write(output_file, killed, castle, res, total_enemies);
 
 }
 
@@ -128,6 +226,7 @@ void Battle::activate_arrivals(int t)
         inactive.dequeu(enemy);
 
         REGION region = castle.resolve_region(enemy->get_region()); // to check if the tower is still alive other wise go to the next region
+        if (region == REGION_NONE) return; 
 
         
 
@@ -244,14 +343,14 @@ void Battle::transpost_destroyed()
         REGION reg = static_cast<REGION>(r);
         Tower& tower = castle.get_tower(reg);
 
-        if (tower.is_destroyed(curr_time)) // transports enemies when that region's tower is destroyed.
+        if (tower.is_destroyed()) // transports enemies when that region's tower is destroyed.
         {
             REGION target = castle.resolve_region(reg);
 
-            // if (target == NONE) // TODO: we need to check for NONE,
-            // {
-            //     return;
-            // }
+            if (target == REGION_NONE) // TODO: we need to check for NONE,
+            {
+                return;
+            }
 
             l_node<Enemy*>* current = active[r].get_head();
 
@@ -283,19 +382,8 @@ void Battle::transpost_destroyed()
 
 GAME_STATE Battle::check_game_end(int t)
 {
-    int destroyed_towers = 0;
-    for (int r = 0; r < 4; r++)
-    {
-        if (castle.get_tower(static_cast<REGION>(r)).is_destroyed(t))
-        {
-            destroyed_towers++;
-        }
-    }
-
-    if (destroyed_towers == 4)
-    {
+   if (castle.is_all_destroyed())
         return LOSS;
-    }
 
     int remaining_active = 0;
     for (int r = 0; r < 4; r++)
@@ -310,6 +398,11 @@ GAME_STATE Battle::check_game_end(int t)
     {
         return WIN;
     }
+
+
+    if (t >= config::MAX_STEPS)
+        return DRAWN;
+
 
     return RUNNING;
 }
