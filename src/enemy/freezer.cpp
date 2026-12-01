@@ -16,6 +16,12 @@ ENEMY_TYPE Freezer::get_type(){
 }
 
 
+color Freezer::get_color(){
+
+return BLUE;
+
+}
+
 
 void Freezer::do_action(int t , double_linkedlist<Enemy*>&active , Tower&tower){
 

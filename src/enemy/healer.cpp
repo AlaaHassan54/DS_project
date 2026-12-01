@@ -17,6 +17,13 @@ return HEALER;
 }
 
 
+color Healer::get_color(){
+
+return YELLOW;
+
+}
+
+
 
 void Healer::do_action(int t , double_linkedlist<Enemy*>& active , Tower&tower){
 

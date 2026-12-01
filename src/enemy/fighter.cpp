@@ -15,6 +15,13 @@ return FIGHTER;
 }
 
 
+color Fighter::get_color(){
+
+return RED;
+
+}
+
+
 
 void Fighter::do_action(int t , double_linkedlist<Enemy*>&active , Tower& tower){
 

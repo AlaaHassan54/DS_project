@@ -5,6 +5,7 @@
 #include "linkedlist/double_linkedlist.h"
 #include "configuration/formulas.h"
 #include "configuration/config.h"
+#include "colors.h"
 
 
 class Tower;
@@ -33,6 +34,7 @@ virtual ~Enemy();
 void act(int t , double_linkedlist<Enemy*>&active , Tower & tower);
 virtual void do_action(int t ,double_linkedlist<Enemy*>&active , Tower & tower ) = 0;
 virtual ENEMY_TYPE get_type() = 0;
+virtual color get_color() = 0;
 void move(int t);
 void take_damage(double damage_amount , int t);
 void heal(double healing_amount);
