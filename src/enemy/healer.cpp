@@ -19,7 +19,7 @@ return HEALER;
 
 color Healer::get_color(){
 
-return YELLOW;
+return GREEN;
 
 }
 

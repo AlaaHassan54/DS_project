@@ -270,3 +270,63 @@ void GUI::DrawBattle(Enemy* enemies[],int size) const
 	DrawEnemies(enemies, size);
 }
 
+
+///////////////////////////////////////////////////
+
+
+void GUI::DrawStatusTable(
+    int step,
+    GAME_STATE state,
+    const int tower_hp[4],
+    const int fighters[4],
+    const int healers[4],
+    const int freezers[4],
+    const int killed[4]) const
+{
+    ClearStatusBar();
+
+    const int topY = WindHeight - StatusBarHeight; // 500
+    const int headerY = topY + 26;
+    const int rowHeight = 20;
+    const int tableTop = headerY + 18;
+
+    // Step & Game State header
+    string stateStr = (state == RUNNING) ? "RUNNING" :
+                      (state == WIN)     ? "WIN" :
+                      (state == LOSS)    ? "LOSS" : "DRAWN";
+
+    pWind->SetPen(BLACK);
+    pWind->DrawString(20, topY + 6, "Step: " + to_string(step) + "    |    State: " + stateStr);
+
+    // Column X positions for a clean table
+    const int colX[7] = { 20, 120, 240, 380, 500, 620, 750 };
+    const char* headers[7] = {
+        "Region", "Tower HP", "Active", "Fighters", "Healers", "Freezers", "Killed"
+    };
+
+    // Draw column headers & horizontal separator
+    pWind->SetPen(DARKBLUE);
+    for (int c = 0; c < 7; c++)
+    {
+        pWind->DrawString(colX[c], headerY, headers[c]);
+    }
+  
+
+    // Draw rows A, B, C, D
+    pWind->SetPen(BLACK);
+    for (int r = 0; r < 4; r++)
+    {
+        int y = tableTop + r * rowHeight;
+        int activeTotal = fighters[r] + healers[r] + freezers[r];
+        string regName(1, static_cast<char>('A' + r));
+
+        pWind->DrawString(colX[0], y, regName);
+        pWind->DrawString(colX[1], y, to_string(tower_hp[r]));
+        pWind->DrawString(colX[2], y, to_string(activeTotal));
+        pWind->DrawString(colX[3], y, to_string(fighters[r]));
+        pWind->DrawString(colX[4], y, to_string(healers[r]));
+        pWind->DrawString(colX[5], y, to_string(freezers[r]));
+        pWind->DrawString(colX[6], y, to_string(killed[r]));
+    }
+}
+

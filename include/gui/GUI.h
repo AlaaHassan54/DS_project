@@ -72,6 +72,17 @@ public:
 
 	//void DrawMenu() const;	// draws the game menu
 
-	void DrawBattle(Enemy* enemies[],int size) const;		//Drwas ALL the battle
+	void DrawBattle(Enemy* enemies[],int size) const;	//Drwas ALL the battle
+
+
+   void DrawStatusTable(
+    int step,
+    GAME_STATE state,
+    const int tower_hp[4],
+    const int fighters[4],
+    const int healers[4],
+    const int freezers[4],
+    const int killed[4]
+         ) const;
 };
 

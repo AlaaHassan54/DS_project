@@ -11,9 +11,7 @@
 Battle::Battle(){
     total_enemies = 0;
     curr_time = 0;
-    //stall_steps = 0;
-    //last_total_damage = 0.0;
-    //last_killed_count = 0;
+    pGUI = new GUI();
 
     for (int i = 0; i < 4; i++)
     {
@@ -27,6 +25,86 @@ Battle::Battle(){
 
 
 }
+
+
+
+
+
+
+void Battle::render_step(GAME_STATE state)
+{
+    if (pGUI == nullptr)
+    {
+        return;
+    }
+
+    // 1. Count currently active enemies across all 4 regions
+    int total_active = 0;
+    for (int r = 0; r < 4; r++)
+    {
+        l_node<Enemy*>* current = active[r].get_head();
+        while (current != nullptr)
+        {
+            if (current->d != nullptr)
+            {
+                total_active++;
+            }
+            current = current->next;
+        }
+    }
+
+    // 2. Pack active Enemy* pointers into a temporary array for DrawBattle
+    Enemy** active_arr = nullptr;
+    if (total_active > 0)
+    {
+        active_arr = new Enemy*[total_active];
+        int idx = 0;
+        for (int r = 0; r < 4; r++)
+        {
+            l_node<Enemy*>* current = active[r].get_head();
+            while (current != nullptr)
+            {
+                if (current->d != nullptr)
+                {
+                    active_arr[idx++] = current->d;
+                }
+                current = current->next;
+            }
+        }
+    }
+
+    // 3. Draw the battle frame and update the status bar message
+    pGUI->DrawBattle(active_arr, total_active);
+      
+
+      //draw all status 
+    int tower_hp[4] = { 0 };
+    int fighters[4] = { 0 };
+    int healers[4]  = { 0 };
+    int freezers[4] = { 0 };
+    int killed_reg[4] = { 0 };
+
+    for (int r = 0; r < 4; r++)
+    {
+        REGION reg = static_cast<REGION>(r);
+        tower_hp[r] = static_cast<int>(castle.get_tower(reg).get_curr_health()); 
+        fighters[r] = active_count[r][0];
+        healers[r]  = active_count[r][1];
+        freezers[r] = active_count[r][2];
+        killed_reg[r] = killed_count[r];
+    }
+
+    pGUI->DrawStatusTable(curr_time, state, tower_hp, fighters, healers, freezers, killed_reg);
+
+    // 4. Clean up temporary array
+    delete[] active_arr;
+}
+
+
+
+
+
+
 
 
 Battle::~Battle(){
@@ -67,6 +145,8 @@ Battle::~Battle(){
             delete enemy;
         }
     }
+
+    delete pGUI; pGUI = nullptr;
 }
 
 
@@ -82,6 +162,8 @@ void Battle::run(const char *input_file, const char *output_file)
     curr_time = 1;
     GAME_STATE state = RUNNING;
 
+    render_step(state);
+
     while (state == RUNNING)
     {
         activate_arrivals(curr_time);
@@ -92,13 +174,25 @@ void Battle::run(const char *input_file, const char *output_file)
 
         state = check_game_end(curr_time);
 
+        render_step(state);
+
+    if (pGUI != nullptr)
+    {
+        Point exit_click;
+        pGUI->GetPointClicked(exit_click);
+    }
 
 
         if (state == RUNNING)
         {
             curr_time++;
         }
+
+  
+        
     }
+    
+      render_step(state);
 
 
     write_output(output_file, state);
