@@ -15,7 +15,7 @@ double_linkedlist<Enemy*>active[4];
 Queue<Enemy*>killed;
 int killed_count[4];
 int total_enemies;
-int active_count[4][3];
+int active_count[4][4];
 int curr_time;
 
 

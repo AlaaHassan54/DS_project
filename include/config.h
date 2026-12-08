@@ -17,6 +17,12 @@ constexpr double W_READY = 1.5;
 constexpr double W_TYPE = 0.5;
 constexpr double W_FROZEN = 0.5;
 
+//Jammer configuration
+const int JAM_RANGE = 30;
+const int JAM_HOLD_DISTANCE = 25;
+const int JAM_STEPS = 5;
+const double JAM_FACTOR = 0.5;
+
 }
 
 

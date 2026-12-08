@@ -182,3 +182,22 @@ double Tower::get_total_damage_taken()
 {
     return total_damage_taken;
 }
+
+//jammer
+void Tower::take_jam(int t)
+{
+    if (curr_health <= 0) return;
+    int new_until = t + config::JAM_STEPS;
+    if (new_until > jam_until) jam_until = new_until;
+}
+
+bool Tower::is_jammed(int t) const
+{
+    return t < jam_until;
+}
+
+double Tower::get_effective_power(int t) const
+{
+    if (is_jammed(t)) return power * config::JAM_FACTOR;
+    return power;
+}
