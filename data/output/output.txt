@@ -45,4 +45,3 @@ Game is Win
 Total Enemies = 40
 Average First-Shot Delay = 17.65
 Average Kill Delay = 33.75
->>>>>>> b5faa3f (feat(enemy): add Jammer enemy and Jammers column in status table)
