@@ -42,6 +42,8 @@ double get_power();
 int get_num_targets();
 double get_total_damage_taken();
 
+// bonus section
+void set_curr_health(double h);
 
 
 };

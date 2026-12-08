@@ -170,7 +170,7 @@ void Battle::run(const char *input_file, const char *output_file)
         enemies_act(curr_time);
         towers_act(curr_time);
         remove_killed(curr_time);
-        transpost_destroyed();
+        castle.reconstruct();
 
         state = check_game_end(curr_time);
 
@@ -225,12 +225,9 @@ void Battle::activate_arrivals(int t)
 
         inactive.dequeu(enemy);
 
-        REGION region = castle.resolve_region(enemy->get_region()); // to check if the tower is still alive other wise go to the next region
-        if (region == REGION_NONE) return; 
-
-        
-
+        REGION region = enemy->get_region(); 
         enemy->set_region(region);
+
         enemy->set_state(ACTIVE);
 
         active[region].append(enemy);
@@ -335,48 +332,6 @@ bool Battle::kill_order_before(Enemy *const &a, Enemy *const &b)
 }
 
 
-
-void Battle::transpost_destroyed()
-{
-    for (int r = 0; r < 4; r++)
-    {
-        REGION reg = static_cast<REGION>(r);
-        Tower& tower = castle.get_tower(reg);
-
-        if (tower.is_destroyed()) // transports enemies when that region's tower is destroyed.
-        {
-            REGION target = castle.resolve_region(reg);
-
-            if (target == REGION_NONE) // TODO: we need to check for NONE,
-            {
-                return;
-            }
-
-            l_node<Enemy*>* current = active[r].get_head();
-
-            while (current != nullptr)
-            {
-                l_node<Enemy*>* next = current->next;
-                Enemy* enemy = current->d;
-
-                if (enemy != nullptr)
-                {
-                    int type = enemy->get_type();
-
-                    active_count[r][type]--;
-
-                    enemy->set_region(target);
-                    active[target].append(enemy);
-                    active_count[target][type]++;
-
-                    active[r].delete_node_by_value(enemy);
-                }
-
-                current = next;
-            }
-        }
-    }
-}
 
 
 

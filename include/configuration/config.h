@@ -18,6 +18,9 @@ constexpr double W_TYPE = 0.5;
 constexpr double W_FROZEN = 0.5;
 constexpr int MAX_STEPS = 500;
 
+// bonus section
+constexpr double MIN_REVIVE_TOTAL = 1.0;
+
 }
 
 
