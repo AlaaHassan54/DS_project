@@ -161,3 +161,10 @@ void Enemy::set_region(REGION r){
 void Enemy::set_state(ENEMY_STATE s){
     state = s;
 }
+
+void Enemy::self_destruct(int t){
+    make_first_shot(t);
+    curr_health = 0;
+    state = KILLED;
+    kill_time = t;
+}

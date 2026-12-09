@@ -24,8 +24,7 @@ REGION_NONE = 4,
 enum ENEMY_STATE{
  INACTIVE = 0,
  ACTIVE = 1,
- KILLED = 2,  
-
+ KILLED = 2,
 };
 
 
@@ -33,6 +32,7 @@ enum ENEMY_TYPE{
 FIGHTER = 0,
 HEALER = 1,
 FREEZER = 2,
+ BOMBER = 3
 };
 
 enum GAME_STATE{
@@ -54,7 +54,7 @@ enum MenuItem
 
 	//TODO: Add more items names here
 	//      for the 3 modes of the application
-				
+
 	MENU_ITM_COUNT	//no. of menu icons ==> This should be the last line in this enum
 };
 
