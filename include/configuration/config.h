@@ -21,6 +21,10 @@ constexpr int BOMBER_SPEED = 2;
 constexpr int BOMBER_TRIGGER_DISTANCE = 6;
 constexpr double BLAST_FACTOR = 5.0;
 constexpr int BOMBER_ALERT_DISTANCE = 14;
+
+// bonus section
+constexpr double MIN_REVIVE_TOTAL = 1.0;
+
 }
 
 

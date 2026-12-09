@@ -37,7 +37,6 @@ void enemies_act(int t);
 void towers_act(int t);
 void remove_killed(int t);
 static bool kill_order_before(Enemy *const &a,Enemy *const &b);
-void transpost_destroyed();
 GAME_STATE check_game_end(int t);
 
 };
