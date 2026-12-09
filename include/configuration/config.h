@@ -24,6 +24,12 @@ constexpr int BOMBER_ALERT_DISTANCE = 14;
 constexpr double MIN_REVIVE_TOTAL = 1.0;
 constexpr int ENEMY_TYPE_COUNT = 5;
 
+//Jammer configuration
+const int JAM_RANGE = 30;
+const int JAM_HOLD_DISTANCE = 25;
+const int JAM_STEPS = 5;
+const double JAM_FACTOR = 0.5;
+
 }
 
 

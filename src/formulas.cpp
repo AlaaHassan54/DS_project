@@ -35,10 +35,15 @@ double Formulas::heal_amount(double healer_power , int distance_diff){
 
 
 double Formulas::target_priority(int enemy_dis , double enemy_power , int reload_remaining,bool is_frozen , ENEMY_TYPE enemy_type){
+
+    double type_score = 0.0;
+    if((enemy_type == BOMBER && enemy_dis<=config::BOMBER_ALERT_DISTANCE)|| enemy_type == HEALER || enemy_type == JAMMER)
+    type_score = 1.0;
+  
     return  config::W_DIS*(config::MIN_DISTANCE/enemy_dis)+
             config::W_POW*(std::min(enemy_power/config::POWER_REF,1.0))+
             config::W_READY*(1/(1+reload_remaining))+
-            config::W_TYPE*(enemy_type == HEALER)-
+            config::W_TYPE*type_score-
             config::W_FROZEN*(is_frozen);
             
 }

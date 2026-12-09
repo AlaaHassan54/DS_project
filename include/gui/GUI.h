@@ -82,6 +82,8 @@ public:
     const int fighters[4],
     const int healers[4],
     const int freezers[4],
+	const int bombers[4],
+	const int jammers[4],
     const int killed[4]
          ) const;
 };
