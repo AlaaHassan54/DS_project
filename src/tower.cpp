@@ -180,3 +180,17 @@ double Tower::get_total_damage_taken()
 {
     return total_damage_taken;
 }
+
+// bonus section
+void Tower::set_curr_health(double h)
+{
+    if (h < 0)
+    {
+        h = 0;
+    }
+    if (h > start_health)
+    {
+        h = start_health;
+    }
+    curr_health = h;
+}
