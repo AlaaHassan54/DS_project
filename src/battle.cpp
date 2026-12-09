@@ -17,7 +17,7 @@ Battle::Battle(){
     {
         killed_count[i] = 0; // reset killed counter
 
-        for (int j = 0; j < 3; j++)
+        for (int j = 0; j < config::ENEMY_TYPE_COUNT ; j++)
         {
             active_count[i][j] = 0; // resst active counter
         }
@@ -343,7 +343,7 @@ GAME_STATE Battle::check_game_end(int t)
     int remaining_active = 0;
     for (int r = 0; r < 4; r++)
     {
-        for (int type = 0; type < 3; type++)
+        for (int type = 0; type < config::ENEMY_TYPE_COUNT; type++)
         {
             remaining_active += active_count[r][type];
         }
