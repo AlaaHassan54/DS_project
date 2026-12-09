@@ -82,7 +82,8 @@ void Battle::render_step(GAME_STATE state)
     int fighters[4] = { 0 };
     int healers[4]  = { 0 };
     int freezers[4] = { 0 };
-    int jammers[4]  = { 0 }; 
+    int bombers[4] = {0};
+    int jammers[4]  = {0}; 
     int killed_reg[4] = { 0 };
 
     for (int r = 0; r < 4; r++)
@@ -92,11 +93,12 @@ void Battle::render_step(GAME_STATE state)
         fighters[r] = active_count[r][0];
         healers[r]  = active_count[r][1];
         freezers[r] = active_count[r][2];
-        jammers[r]  = active_count[r][3];
+        bombers[r] = active_count[r][3];
+        jammers[r]  = active_count[r][4];
         killed_reg[r] = killed_count[r];
     }
 
-    pGUI->DrawStatusTable(curr_time, state, tower_hp, fighters, healers, freezers, killed_reg, jammers);
+    pGUI->DrawStatusTable(curr_time, state, tower_hp, fighters, healers, freezers, bombers , jammers , killed_reg);
 
     // 4. Clean up temporary array
     delete[] active_arr;
@@ -336,7 +338,7 @@ bool Battle::kill_order_before(Enemy *const &a, Enemy *const &b)
 
 
 
-                    active_count[r][type]--;
+                    
 
 GAME_STATE Battle::check_game_end(int t)
 {

@@ -4,7 +4,7 @@
 
 //implement all these functionality (by Hanaa)
 Tower::Tower() : accumulated_ice(0), frozen_until(0),num_targets(0), 
-    total_shots(0), ice_shots(0), total_damage_taken(0), targets(nullptr) {}
+    total_shots(0), ice_shots(0), total_damage_taken(0), targets(nullptr) ,jam_until(0){}
 
 Tower::~Tower(){
     delete[] targets;
@@ -92,14 +92,14 @@ bool Tower::can_fire_ice(int t , const Enemy * enemy)
 
 void Tower::fire_bullets(int t ,Enemy * enemy)
 {
-    double damage = Formulas::bullet_damage(power, enemy->get_distance(), enemy->get_type());
+    double damage = Formulas::bullet_damage(get_effective_power(t), enemy->get_distance(), enemy->get_type());
     enemy->take_damage(damage, t);
 }
 
 
 void Tower::fire_ice(int t ,Enemy * enemy)
 {
-    int steps = Formulas::freeze_duration(power, enemy->get_distance());
+    int steps = Formulas::freeze_duration(get_effective_power(t), enemy->get_distance());
     enemy->freeze(t, steps);
     ice_shots = ice_shots + 1; 
 }
