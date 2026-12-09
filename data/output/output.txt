@@ -1,8 +1,8 @@
 KTS S FD KD LT
 T1_Total_Damage T2_Total_Damage T3_Total_Damage T4_Total_Damage
-46.8521 17.716 17.716 17.716 
+30 30 30 30 
 Game is Loss
 Killed Enemies = 0
-Alive Enemies = 4
+Alive Enemies = 10
 Average First-Shot Delay = 0
 Average Kill Delay = 0

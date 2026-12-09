@@ -32,7 +32,8 @@ enum ENEMY_TYPE{
 FIGHTER = 0,
 HEALER = 1,
 FREEZER = 2,
- BOMBER = 3
+ BOMBER = 3,
+ JAMMER = 4	
 };
 
 enum GAME_STATE{
