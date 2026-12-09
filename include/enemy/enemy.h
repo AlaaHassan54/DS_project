@@ -1,9 +1,11 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "enums.h"
+#include "configuration/enums.h"
 #include "linkedlist/double_linkedlist.h"
-
+#include "configuration/formulas.h"
+#include "configuration/config.h"
+#include "colors.h"
 
 
 class Tower;
@@ -21,10 +23,13 @@ int kill_time;
 int next_action_time ;
 int frozen_until;
 REGION region;
-int distance;
 ENEMY_STATE state;
 bool move_toggle;
 void make_first_shot(int t);
+
+protected:
+int distance;
+void self_destruct(int t);
 
 public:
 Enemy(int _id , int _arrival_time , double _health , double _power , int _reload_period , REGION _region);
@@ -32,7 +37,8 @@ virtual ~Enemy();
 void act(int t , double_linkedlist<Enemy*>&active , Tower & tower);
 virtual void do_action(int t ,double_linkedlist<Enemy*>&active , Tower & tower ) = 0;
 virtual ENEMY_TYPE get_type() = 0;
-void move(int t);
+virtual color get_color() = 0;
+virtual void move(int t);
 void take_damage(double damage_amount , int t);
 void heal(double healing_amount);
 void freeze(int t , int frozen_time);

@@ -5,7 +5,9 @@
 #include "castle.h"
 #include "enemy/enemy.h"
 #include "queue/queue.h"
+#include "configuration/config.h"
 #include "linkedlist/double_linkedlist.h"
+#include "gui/GUI.h"
 
 class Battle{
 private:
@@ -15,22 +17,26 @@ double_linkedlist<Enemy*>active[4];
 Queue<Enemy*>killed;
 int killed_count[4];
 int total_enemies;
-int active_count[4][4];
+int active_count[4][config::ENEMY_TYPE_COUNT];
 int curr_time;
+GUI* pGUI;
+void render_step(GAME_STATE state);
 
 
 public:
 Battle();
+
 ~Battle();
 void run(const char *input_file , const char * output_file);
-bool load_input(const char * input_file);
+
+bool load_input(const char* input_file);
+
 void write_output(const char * output_file , GAME_STATE res);
 void activate_arrivals(int t);
 void enemies_act(int t);
 void towers_act(int t);
 void remove_killed(int t);
 static bool kill_order_before(Enemy *const &a,Enemy *const &b);
-void transpost_destroyed();
 GAME_STATE check_game_end(int t);
 
 };

@@ -1,12 +1,10 @@
 #include "tower.h"
-#include "config.h"
-#include "formulas.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
 #include <cstdlib>
 
 //implement all these functionality (by Hanaa)
-Tower::Tower() : accumulated_ice(0), frozen_until(0),
-    total_shots(0), ice_shots(0), total_damage_taken(0), num_targets(0), targets(nullptr) {}
+Tower::Tower() : accumulated_ice(0), frozen_until(0),num_targets(0), 
+    total_shots(0), ice_shots(0), total_damage_taken(0), targets(nullptr) {}
 
 Tower::~Tower(){
     delete[] targets;
@@ -36,7 +34,7 @@ void Tower::init(REGION _region , double _start_health , double _power , int _nu
 
 void Tower::act(int t , double_linkedlist<Enemy*>& active)
 {
-    if (is_destroyed(t) || is_frozen(t)) return;
+    if (is_destroyed() || is_frozen(t)) return;
 
     int count = pick_targets(t, active);
     for (int i = 0; i < count; i++) 
@@ -57,7 +55,7 @@ int Tower::pick_targets(int t ,double_linkedlist<Enemy*>& active)
 {
     int count = 0;
     for (auto* node = active.get_head(); node != 0; node = node->next) {
-        Enemy* e = node->item;
+        Enemy* e = node->d;
         if (!e->is_alive()) continue;
 
         double p = e->get_priority(t);
@@ -139,7 +137,7 @@ bool Tower::is_frozen(int t)
 }
 
 
-bool Tower::is_destroyed(int t)
+bool Tower::is_destroyed( )
 {
     return curr_health <= 0;
 }
@@ -181,6 +179,20 @@ int Tower::get_num_targets()
 double Tower::get_total_damage_taken()
 {
     return total_damage_taken;
+}
+
+// bonus section
+void Tower::set_curr_health(double h)
+{
+    if (h < 0)
+    {
+        h = 0;
+    }
+    if (h > start_health)
+    {
+        h = start_health;
+    }
+    curr_health = h;
 }
 
 //jammer

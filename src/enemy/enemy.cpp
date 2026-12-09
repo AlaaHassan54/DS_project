@@ -1,6 +1,5 @@
 #include "enemy/enemy.h"
-#include "formulas.h"
-#include "config.h"
+
 
 //implement all these functionality (by Wafaa)
 
@@ -54,12 +53,9 @@ void Enemy::make_first_shot(int t){
 }
 
 void Enemy::act(int t , double_linkedlist<Enemy*>&active , Tower & tower){
-    if(state != ACTIVE)
-        return;
+    if(state != ACTIVE || !can_act(t))
+        {return;}
 
-    //to prevent enemy to take action till first shot from tower
-    if (!can_act(t))
-        return;
 
         do_action(t,active,tower);
         next_action_time = t + reload_period +1;
@@ -118,7 +114,7 @@ bool Enemy::is_frozen(int t) const{
     return t < frozen_until;
 }
 
-bool Enemy::is_half_health(int t){
+bool Enemy::is_half_health(){
     return curr_health <= original_health / 2.0;
 }
 
@@ -164,4 +160,11 @@ void Enemy::set_region(REGION r){
 
 void Enemy::set_state(ENEMY_STATE s){
     state = s;
+}
+
+void Enemy::self_destruct(int t){
+    make_first_shot(t);
+    curr_health = 0;
+    state = KILLED;
+    kill_time = t;
 }
