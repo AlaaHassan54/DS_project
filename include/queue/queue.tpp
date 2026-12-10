@@ -104,4 +104,7 @@ Queue<T>::~Queue()
 }
 
 
-
+template <typename T>
+ q_node<T> * Queue<T>::get_head(){
+    return front;
+ }

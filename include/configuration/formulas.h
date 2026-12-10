@@ -2,6 +2,7 @@
 #define FORMULAS_H
 
 #include "enums.h"
+#include "config.h"
 
 class Formulas{
 public:

@@ -5,7 +5,8 @@
     {
       "label": "build",
       "type": "shell",
-      "command": "New-Item -ItemType Directory -Force build | Out-Null; $files = Get-ChildItem src -Recurse -Filter *.cpp | ForEach-Object { $_.FullName }; g++ -std=c++11 -g -Wall -Iinclude $files -o build/main.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
+      
+    "command": "New-Item -ItemType Directory -Force build | Out-Null; $cppFiles = Get-ChildItem src,lib/CMUgraphicsLib -Recurse -Filter *.cpp | ForEach-Object { $_.FullName }; $cFiles = Get-ChildItem lib/CMUgraphicsLib -Recurse -Filter *.c | ForEach-Object { $_.FullName }; $objs = @(); $idx = 0; foreach ($c in $cFiles) { $obj = Join-Path 'build' ('cobj_' + $idx + '.o'); gcc -std=c11 -g -Iinclude -Ilib/CMUgraphicsLib -c $c -o $obj; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $objs += $obj; $idx++ }; g++ -std=c++11 -g -Wall -Iinclude -Ilib/CMUgraphicsLib $cppFiles $objs -o build/main.exe -lgdi32 -lcomdlg32 -lwinmm; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
       "options": {
         "shell": {
           "executable": "powershell.exe",

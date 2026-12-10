@@ -25,6 +25,7 @@ class Queue
     bool isFull();
     bool isEmpty();
     bool get_front(T& data) ;
+    q_node<T> * get_head();
     ~Queue();
 
 };
