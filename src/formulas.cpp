@@ -4,19 +4,19 @@
 
 
 double Formulas::fighter_damage(double enemy_power , int enemy_dis , bool is_half_health){
-    int k = is_half_health? 0.5:1;
+    double k = is_half_health? 0.5:1;
     return ((k*enemy_power)/enemy_dis);
 }
 
 
 double Formulas::ice_per_shot(double enemy_power , int enemy_dis , bool is_half_health){
-    int k = is_half_health? 0.5:1;
+    double k = is_half_health? 0.5:1;
     return std::min(((k*enemy_power)/enemy_dis) , config::ICE_THRESHOLD);
 }
 
 
 double Formulas::bullet_damage(double tower_power , int enemy_dis , ENEMY_TYPE enemy_type){
-    int k = (enemy_type == HEALER)? 2:1;
+    double k = (enemy_type == HEALER)? 2.0:1.0;
     return tower_power/(k*enemy_dis);
 }
 
@@ -39,12 +39,16 @@ double Formulas::target_priority(int enemy_dis , double enemy_power , int reload
     double type_score = 0.0;
     if((enemy_type == BOMBER && enemy_dis<=config::BOMBER_ALERT_DISTANCE)|| enemy_type == HEALER || enemy_type == JAMMER)
     type_score = 1.0;
+
+    double closeness = static_cast<double>(config::MIN_DISTANCE) / enemy_dis;
+    double strength  = std::min(enemy_power / config::POWER_REF, 1.0);
+    double ready     = 1.0 / (1.0 + reload_remaining);
   
-    return  config::W_DIS*(config::MIN_DISTANCE/enemy_dis)+
-            config::W_POW*(std::min(enemy_power/config::POWER_REF,1.0))+
-            config::W_READY*(1/(1+reload_remaining))+
+    return  config::W_DIS*closeness+
+            config::W_POW*strength+
+            config::W_READY*ready+
             config::W_TYPE*type_score-
-            config::W_FROZEN*(is_frozen);
+            config::W_FROZEN*(is_frozen?1.0:0.0);
             
 }
 
