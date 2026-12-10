@@ -44,7 +44,11 @@ double get_total_damage_taken();
 
 // bonus section
 void set_curr_health(double h);
-
+//jammer related methods
+int    jam_until; 
+void   take_jam(int t);
+bool   is_jammed(int t) const;
+double get_effective_power(int t) const;
 
 };
 #endif

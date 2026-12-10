@@ -281,6 +281,8 @@ void GUI::DrawStatusTable(
     const int fighters[4],
     const int healers[4],
     const int freezers[4],
+	const int bombers[4],
+	const int jammers[4],
     const int killed[4]) const
 {
     ClearStatusBar();
@@ -299,14 +301,15 @@ void GUI::DrawStatusTable(
     pWind->DrawString(20, topY + 6, "Step: " + to_string(step) + "    |    State: " + stateStr);
 
     // Column X positions for a clean table
-    const int colX[7] = { 20, 120, 240, 380, 500, 620, 750 };
-    const char* headers[7] = {
-        "Region", "Tower HP", "Active", "Fighters", "Healers", "Freezers", "Killed"
+    const int colX[9] = { 20, 120, 240, 380, 500, 620, 750 , 870 , 1000};
+    const char* headers[9] = {
+        "Region", "Tower HP", "Active", "Fighters", "Healers", "Freezers"
+		,"Bombers" , "Jammers","Killed"
     };
 
     // Draw column headers & horizontal separator
     pWind->SetPen(DARKBLUE);
-    for (int c = 0; c < 7; c++)
+    for (int c = 0; c < 9; c++)
     {
         pWind->DrawString(colX[c], headerY, headers[c]);
     }
@@ -326,7 +329,9 @@ void GUI::DrawStatusTable(
         pWind->DrawString(colX[3], y, to_string(fighters[r]));
         pWind->DrawString(colX[4], y, to_string(healers[r]));
         pWind->DrawString(colX[5], y, to_string(freezers[r]));
-        pWind->DrawString(colX[6], y, to_string(killed[r]));
+		pWind->DrawString(colX[6], y, to_string(bombers[r]));
+		pWind->DrawString(colX[7], y, to_string(jammers[r]));
+        pWind->DrawString(colX[8], y, to_string(killed[r]));
     }
 }
 
