@@ -163,13 +163,22 @@ void Battle::run(const char *input_file, const char *output_file)
 
 
 
-    curr_time = 1;
+    curr_time = 0;
     GAME_STATE state = RUNNING;
 
     render_step(state);
 
+    if (pGUI != nullptr)
+    {
+        Point click;
+        pGUI->GetPointClicked(click);
+    }
+
     while (state == RUNNING)
     {
+
+        curr_time++;
+        
         activate_arrivals(curr_time);
         enemies_act(curr_time);
         towers_act(curr_time);
@@ -187,10 +196,7 @@ void Battle::run(const char *input_file, const char *output_file)
     }
 
 
-        if (state == RUNNING)
-        {
-            curr_time++;
-        }
+       
 
   
         
