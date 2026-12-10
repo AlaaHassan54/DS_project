@@ -1,11 +1,17 @@
 KTS S FD KD LT
-36 8 22 6 28
-59 1 0 58 58
-60 2 0 58 58
+34 4 0 30 30
+50 3 0 47 47
+60 1 0 59 59
+63 2 0 61 61
+68 9 0 58 58
+71 10 0 59 59
+82 8 1 73 74
+83 6 0 77 77
+84 7 0 77 77
+106 5 0 101 101
 T1_Total_Damage T2_Total_Damage T3_Total_Damage T4_Total_Damage
-283.314 2.33677 2.55606 70.9297 
-Game is Loss
-Killed Enemies = 3
-Alive Enemies = 7
-Average First-Shot Delay = 7.33333
-Average Kill Delay = 40.6667
+4.97734 4.67355 55.6097 249.541 
+Game is Win
+Total Enemies = 10
+Average First-Shot Delay = 0.1
+Average Kill Delay = 64.2
