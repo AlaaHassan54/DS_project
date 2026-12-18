@@ -8,10 +8,15 @@
 
 
 // ctors
-Battle::Battle(){
+Battle::Battle(bool interactive_mode){
     total_enemies = 0;
     curr_time = 0;
-    pGUI = new GUI();
+    interactive = interactive_mode;
+
+    if (interactive)
+        pGUI = new GUI();
+    else
+        pGUI = nullptr;
 
     for (int i = 0; i < 4; i++)
     {
@@ -158,6 +163,7 @@ void Battle::run(const char *input_file, const char *output_file)
 {
     if (!load_input(input_file))
     {
+        std::cout << "ERROR: could not load input file: " << input_file << std::endl;   // EDIT
         return;
     }
 
@@ -168,38 +174,52 @@ void Battle::run(const char *input_file, const char *output_file)
 
     render_step(state);
 
-    while (state == RUNNING)
+    if (interactive && pGUI != nullptr)     // click only in interactive mode
     {
-        activate_arrivals(curr_time);
-        enemies_act(curr_time);
-        towers_act(curr_time);
-        remove_killed(curr_time);
-        castle.reconstruct();
-
-        state = check_game_end(curr_time);
-
-        render_step(state);
-
-    if (pGUI != nullptr)
-    {
-        Point exit_click;
-        pGUI->GetPointClicked(exit_click);
+        Point click;
+        pGUI->GetPointClicked(click);
     }
 
+   while (state == RUNNING)
+{
+    activate_arrivals(curr_time);
+    enemies_act(curr_time);
+    towers_act(curr_time);
+    remove_killed(curr_time);
+    castle.reconstruct();
 
-        if (state == RUNNING)
-        {
-            curr_time++;
-        }
+    state = check_game_end(curr_time);
 
-  
-        
+    render_step(state);
+
+    if (interactive && pGUI != nullptr && state == RUNNING)
+    {
+        Point click;
+        pGUI->GetPointClicked(click);
     }
+
+    if (state == RUNNING)
+    {
+        curr_time++;
+    }
+}
     
       render_step(state);
 
 
     write_output(output_file, state);
+     if (interactive && pGUI != nullptr)     
+    {
+        render_step(state);
+        Point p;
+        pGUI->GetPointClicked(p);
+    }
+    else
+    {
+        cout << "Silent mode finished. Output saved to " << output_file << std::endl;
+    }
+
+    std::cout << "t=" << curr_time << " state=" << state << std::endl;
 }
 
 
