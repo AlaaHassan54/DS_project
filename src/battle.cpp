@@ -169,7 +169,7 @@ void Battle::run(const char *input_file, const char *output_file)
 
 
 
-    curr_time = 1;
+    curr_time = 0;
     GAME_STATE state = RUNNING;
 
     render_step(state);
