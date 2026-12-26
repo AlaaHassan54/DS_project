@@ -20,11 +20,12 @@ int total_enemies;
 int active_count[4][config::ENEMY_TYPE_COUNT];
 int curr_time;
 GUI* pGUI;
+bool interactive;
 void render_step(GAME_STATE state);
 
 
 public:
-Battle();
+Battle(bool interactive_mode = true);
 
 ~Battle();
 void run(const char *input_file , const char * output_file);
